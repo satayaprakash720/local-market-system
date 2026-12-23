@@ -1,0 +1,91 @@
+/* ===== GLOBAL RESET ===== */
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #071e17, #0e3b2f);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ===== AUTH CARD ===== */
+.auth-container {
+    background: #fff;
+    width: 100%;
+    max-width: 420px;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.auth-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #071e17;
+}
+
+/* ===== INPUTS ===== */
+.auth-container input,
+.auth-container select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+.auth-container input:focus,
+.auth-container select:focus {
+    outline: none;
+    border-color: #071e17;
+}
+
+/* ===== BUTTON ===== */
+.auth-container button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    background: #071e17;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.auth-container button:hover {
+    background: #0e3b2f;
+}
+
+/* ===== LINKS ===== */
+.auth-container .link {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.auth-container .link a {
+    color: #071e17;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* ===== ERRORS ===== */
+.error {
+    color: #c0392b;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 480px) {
+    .auth-container {
+        margin: 15px;
+        padding: 20px;
+    }
+}

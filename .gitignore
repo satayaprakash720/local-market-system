@@ -1,0 +1,32 @@
+# Local / environment specific configuration (never commit real credentials)
+/config/db.local.php
+/config/db.php.bak
+*.local.php
+.env
+.env.*
+
+# Runtime user uploads (personal data: profile photos, product photos, payment slips)
+/public/uploads/profiles/*
+!/public/uploads/profiles/.gitkeep
+!/public/uploads/profiles/placeholder.png
+/public/uploads/payments/*
+!/public/uploads/payments/.gitkeep
+/public/uploads/products/*
+!/public/uploads/products/.gitkeep
+!/public/uploads/products/default-product.jpg
+
+# Source product photo library (not used by the running application)
+/Products/
+
+# Logs, dumps, backups and OS/editor clutter
+*.log
+*.sql
+!database/schema.sql
+*.zip
+*.bak
+*.tmp
+Thumbs.db
+.DS_Store
+.idea/
+.vscode/
+node_modules/

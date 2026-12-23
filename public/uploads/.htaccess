@@ -1,0 +1,27 @@
+# Block script execution inside user-uploaded files.
+# Uploaded images should only ever be served as static content.
+Options -Indexes -ExecCGI
+RemoveHandler .php .phtml .php3 .php4 .php5 .php7 .php8 .phar .pht
+RemoveType .php .phtml .php3 .php4 .php5 .php7 .php8 .phar .pht
+
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php8.c>
+    php_flag engine off
+</IfModule>
+
+<IfModule mod_authz_core.c>
+    <FilesMatch "\.(php|phtml|php[0-9]|phar|pht|cgi|pl|py|sh|sql|html?|svg)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+    <FilesMatch "\.(php|phtml|php[0-9]|phar|pht|cgi|pl|py|sh|sql|html?|svg)$">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
+</IfModule>
