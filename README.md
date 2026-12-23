@@ -37,7 +37,7 @@ public/          web root
   .htaccess      rewrite rules
   css/, js/, image/, uploads/{profiles,payments,products}/
 vendor/          Composer packages (PhpSpreadsheet)
-Products/        original product photo library (not used by the app at runtime)
+Products/        local original product photo library (not used at runtime and not included in this repository)
 ```
 
 ## Database Configuration
