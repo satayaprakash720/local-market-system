@@ -2,7 +2,7 @@
 
 A PHP/MySQL agricultural marketplace that connects **farmers** and **customers**, with an **admin** back office.
 
-**Live site:** [http://agrilink-lms.x10.mx](http://agrilink-lms.x10.mx)
+**Live site:** [https://agrilink-lms.x10.mx](https://agrilink-lms.x10.mx)
 
 Farmers subscribe (monthly fee, paid via KBZ Pay / Wave Money with a payment slip), list products, manage stock and orders, and download sales and inventory reports (Excel + PDF). Customers browse the marketplace, manage a cart, place orders and review products. Administrators approve farmers, review payments, manage users, contacts and other admins.
 
@@ -10,13 +10,13 @@ Farmers subscribe (monthly fee, paid via KBZ Pay / Wave Money with a payment sli
 
 | | |
 | --- | --- |
-| **URL** | [http://agrilink-lms.x10.mx](http://agrilink-lms.x10.mx) |
+| **URL** | [https://agrilink-lms.x10.mx](https://agrilink-lms.x10.mx) |
 | **Host** | x10Hosting (Apache, PHP 8.1, MySQL/MariaDB) |
-| **Storefront** | [agrilink-lms.x10.mx/marketplace](http://agrilink-lms.x10.mx/marketplace) |
-| **Login** | [agrilink-lms.x10.mx/auth/login](http://agrilink-lms.x10.mx/auth/login) |
+| **Storefront** | [agrilink-lms.x10.mx/marketplace](https://agrilink-lms.x10.mx/marketplace) |
+| **Login** | [agrilink-lms.x10.mx/auth/login](https://agrilink-lms.x10.mx/auth/login) |
 | **Sample catalog** | 16 seeded products across Dairy, Fruits, Vegetables, Seeds & Plants and Cooking Oils |
 
-> HTTPS is not active yet. Enable the free Let's Encrypt certificate in the hosting control panel before using real accounts or payment details.
+> All live links use HTTPS. If the free Let's Encrypt certificate is not active in the hosting control panel yet, enable it for `agrilink-lms.x10.mx` before sharing the site or using real accounts/payment details.
 
 ## Features
 
