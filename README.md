@@ -1,24 +1,39 @@
-# AgriLink - Local Market System
+# AgriLink — Local Market System
 
-A PHP/MySQL agricultural marketplace connecting **farmers** and **customers**, with an **admin** back office.
-Farmers subscribe (monthly fee, paid via KBZ Pay / Wave Money with a payment slip), list products, manage stock and orders, and download sales/inventory reports (Excel + PDF). Customers browse the marketplace, manage a cart, place orders and review products. Administrators approve farmers, review payments, manage users, contacts and other admins.
+A PHP/MySQL agricultural marketplace that connects **farmers** and **customers**, with an **admin** back office.
+
+**Live site:** [http://agrilink-lms.x10.mx](http://agrilink-lms.x10.mx)
+
+Farmers subscribe (monthly fee, paid via KBZ Pay / Wave Money with a payment slip), list products, manage stock and orders, and download sales and inventory reports (Excel + PDF). Customers browse the marketplace, manage a cart, place orders and review products. Administrators approve farmers, review payments, manage users, contacts and other admins.
+
+## Live Deployment
+
+| | |
+| --- | --- |
+| **URL** | [http://agrilink-lms.x10.mx](http://agrilink-lms.x10.mx) |
+| **Host** | x10Hosting (Apache, PHP 8.1, MySQL/MariaDB) |
+| **Storefront** | [agrilink-lms.x10.mx/marketplace](http://agrilink-lms.x10.mx/marketplace) |
+| **Login** | [agrilink-lms.x10.mx/auth/login](http://agrilink-lms.x10.mx/auth/login) |
+| **Sample catalog** | 16 seeded products across Dairy, Fruits, Vegetables, Seeds & Plants and Cooking Oils |
+
+> HTTPS is not active yet. Enable the free Let's Encrypt certificate in the hosting control panel before using real accounts or payment details.
 
 ## Features
 
-- **Public storefront** (`/marketplace`) - product search, category filters, sorting, featured farmers, farmer profile pages, reviews, contact form.
-- **Customer dashboard** - cart (with tiered shipping calculation), checkout, order history/details, profile editing, product reviews.
-- **Farmer dashboard** - product CRUD, order list + status updates (`pending`, `confirmed`, `shipped`, `delivered`, `cancelled`), sales/inventory dashboard, Excel (`.xlsx`) and PDF reports, profile & password management.
-- **Admin dashboard** - statistics and user growth, farmer approval, payment slip review, customer/farmer deactivation, contact messages, admin management (create/delete/promote admins, super-admin only).
-- **Farmer registration flow** - account details -> subscription payment page (upload payment slip) -> admin approval -> login.
+- **Public storefront** (`/marketplace`) — product search, category filters, sorting, featured farmers, farmer profile pages, reviews, contact form.
+- **Customer dashboard** — cart (with tiered shipping calculation), checkout, order history and details, profile editing, product reviews.
+- **Farmer dashboard** — product CRUD, order list and status updates (`pending`, `confirmed`, `shipped`, `delivered`, `cancelled`), sales/inventory dashboard, Excel (`.xlsx`) and PDF reports, profile and password management.
+- **Admin dashboard** — statistics and user growth, farmer approval, payment slip review, customer/farmer deactivation, contact messages, admin management (create/delete/promote admins, super-admin only).
+- **Farmer registration flow** — account details → subscription payment page (upload payment slip) → admin approval → login.
 
 ## Tech Stack
 
 - PHP 8.1+ (uses `str_starts_with`), PDO MySQL, sessions
 - MySQL 5.7+ / MariaDB 10.4+ (InnoDB, utf8mb4)
-- Apache with `mod_rewrite` (`.htaccess` files included) or Nginx (see below)
-- Composer dependencies: [PhpSpreadsheet](https://phpspreadsheet.readthedocs.io/) (Excel reports)
+- Apache with `mod_rewrite` (`.htaccess` files included) or Nginx
+- Composer: [PhpSpreadsheet](https://phpspreadsheet.readthedocs.io/) for Excel reports
 - Bundled [FPDF](http://www.fpdf.org/) for PDF reports
-- Front-end: vanilla JS, Chart.js, SweetAlert2, Font Awesome (CDN)
+- Front end: vanilla JS, Chart.js, SweetAlert2, Font Awesome (CDN)
 
 ## Project Structure
 
@@ -37,7 +52,7 @@ public/          web root
   .htaccess      rewrite rules
   css/, js/, image/, uploads/{profiles,payments,products}/
 vendor/          Composer packages (PhpSpreadsheet)
-Products/        local original product photo library (not used at runtime and not included in this repository)
+Products/        local product photo library (not part of runtime and not committed)
 ```
 
 ## Database Configuration
@@ -45,7 +60,7 @@ Products/        local original product photo library (not used at runtime and n
 Database credentials are resolved in this order (highest priority first):
 
 1. Environment variables: `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS` (also `APP_DEBUG=1` to show PHP errors).
-2. Optional uncommitted file `config/db.local.php`.
+2. Uncommitted file `config/db.local.php`.
 3. Defaults: `127.0.0.1`, port `3306`, database `local_farmer_db`, user `root`, empty password.
 
 `config/db.local.php` must return an array, for example for XAMPP where MySQL runs on port `3308`:
@@ -71,7 +86,7 @@ This file is listed in `.gitignore` so local credentials are never committed.
    - `mysql -h 127.0.0.1 -P <port> -u root -e "CREATE DATABASE local_farmer_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"`
    - `mysql -h 127.0.0.1 -P <port> -u root local_farmer_db < database/schema.sql`
 3. If your MySQL is not on the default port/credentials, create `config/db.local.php` as shown above.
-4. Open `http://localhost/local_market_system/public/marketplace` (or `http://localhost/local_market_system/` if the root `.htaccess` rewrite is enabled).
+4. Open `http://localhost/local_market_system/public/marketplace` (or `http://localhost/local_market_system/` when the root `.htaccess` rewrite is enabled).
 5. Log in as the seed administrator at `/auth/login`:
    - Email: `admin@example.com`
    - Password: `Admin@12345`
@@ -83,18 +98,17 @@ Requirements: PHP extensions `pdo_mysql`, `zip` (for `.xlsx` exports), `gd` or `
 
 ## Deploying to Production
 
-Recommended setup: **document root points to `public/`**, PHP 8.1+, MySQL/MariaDB database, HTTPS enabled, `AllowOverride All` so `.htaccess` files are honored.
+Recommended setup: **document root points to `public/`**, PHP 8.1+, MySQL/MariaDB, HTTPS enabled, `AllowOverride All` so `.htaccess` files are honored.
 
 1. Upload the project files (without local `config/db.local.php`).
-2. Point the domain/subdomain document root to the `public/` folder (or upload the contents of `public/` into `public_html`/`www` and the other folders one level above it).
-   - If your host does not let you change the document root, upload the whole project into `public_html`. The root `.htaccess` forwards requests into `public/`, and `app/`, `config/`, `core/`, `database/` contain `Require all denied` guards.
+2. Point the domain/subdomain document root to `public/`, or upload the whole project into `public_html` on shared hosting. The root `.htaccess` forwards requests into `public/`, and `app/`, `config/`, `core/`, `database/` deny direct access with `Require all denied` guards.
 3. Create a MySQL database and import `database/schema.sql`.
 4. Configure the connection with environment variables or `config/db.local.php`:
-   - **cPanel / shared hosting:** create `config/db.local.php` with the DB host, port, name, user and password provided by the host.
-   - **PaaS / container hosts (Railway, Render, Fly.io, etc.):** set `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS` environment variables and use `public/` as the web root.
-5. Make sure `public/uploads/profiles`, `public/uploads/payments` and `public/uploads/products` are writable by PHP (`chmod 755` or `775`; files are stored with `0644`).
-6. Log in as the seed admin and change the password. Set `APP_DEBUG=0` (default) so PHP errors are never shown to visitors; they are written to the server error log instead.
-7. Enable HTTPS. Session cookies automatically get the `Secure` flag behind HTTPS; behind a reverse proxy make sure `X-Forwarded-Proto: https` is passed.
+   - **Shared hosting (cPanel / DirectAdmin):** create `config/db.local.php` with the DB host, port, name, user and password provided by the host.
+   - **PaaS / container hosts (Railway, Render, Fly.io, etc.):** set `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS` and use `public/` as the web root.
+5. Make sure `public/uploads/profiles`, `public/uploads/payments` and `public/uploads/products` are writable by PHP (`chmod 755` or `775`; files are stored with `0644`). Keep the placeholder image `public/uploads/products/default-product.jpg`.
+6. Log in as the seed admin and change the password. Keep `APP_DEBUG` off in production so PHP errors are never shown to visitors; they are written to the server error log instead.
+7. Enable HTTPS (e.g. Let's Encrypt in the hosting panel). Session cookies automatically get the `Secure` flag behind HTTPS; behind a reverse proxy make sure `X-Forwarded-Proto: https` is passed.
 
 ### Nginx (alternative to Apache)
 
@@ -128,9 +142,9 @@ server {
 
 ## Security & Privacy Notes
 
-- No real database dump is included in this repository. `database/schema.sql` contains only the table structure plus a seed admin, categories and units. The default admin password hash is public - **change the password right after deploying**.
-- User uploads (`public/uploads/`) are excluded from git by `.gitignore` because they contain personal data (profile photos, payment slips, product photos).
-- All uploaded images are validated by real file content (`getimagesize`) and stored under random names with safe extensions (`.jpg`, `.png`, `.gif`, `.webp`). `public/uploads/.htaccess` disables script execution and denies non-image file types.
+- No real database dump or production credentials are included in this repository. `database/schema.sql` contains only the table structure plus a seed admin, categories and units. The default admin password hash is public — **change the password right after deploying**.
+- User uploads (`public/uploads/`) are excluded from git by `.gitignore` because they may contain personal data (profile photos, payment slips, product photos).
+- Uploaded images are validated by real file content (`getimagesize`) and stored under random names with safe extensions (`.jpg`, `.png`, `.gif`, `.webp`). `public/uploads/.htaccess` disables script execution and denies non-image file types.
 - Session cookies are `HttpOnly` and `SameSite=Lax` (plus `Secure` on HTTPS), and `session.use_strict_mode` is enabled.
 - `app/`, `config/`, `core/` and `database/` deny direct web access via `.htaccess`.
 - Order numbers use a cryptographic random suffix; stock is decremented with a conditional update inside a transaction so concurrent orders cannot oversell.
