@@ -931,6 +931,175 @@
                visibility: hidden;
                display: none !important;
            }
+
+           /* ========== SUBSCRIPTION MANAGEMENT ========== */
+           .sub-manage-grid {
+               display: grid;
+               grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+               gap: 20px;
+               margin-bottom: 20px;
+           }
+
+           .sub-card-title {
+               display: flex;
+               align-items: center;
+               gap: 10px;
+               font-size: 1.05rem;
+               margin-bottom: 8px;
+               color: var(--primary-deep);
+           }
+
+           .sub-help {
+               color: #7a8681;
+               font-size: 0.86rem;
+               line-height: 1.55;
+               margin-bottom: 16px;
+           }
+
+           .sub-current {
+               display: flex;
+               flex-direction: column;
+               gap: 4px;
+               padding: 16px 18px;
+               border-radius: 16px;
+               background: #f0f7f4;
+               border: 1px solid #dcebe4;
+               margin-bottom: 16px;
+           }
+
+           .sub-current span {
+               font-size: 0.82rem;
+               color: #66756f;
+               font-weight: 600;
+           }
+
+           .sub-current strong {
+               font-size: 1.75rem;
+               color: var(--primary-deep);
+               letter-spacing: -0.5px;
+           }
+
+           .sub-price-form label,
+           #subscriptionPriceForm label {
+               display: block;
+               font-size: 0.8rem;
+               font-weight: 700;
+               color: #55645e;
+               margin-bottom: 8px;
+               text-transform: uppercase;
+               letter-spacing: 0.04em;
+           }
+
+           .sub-price-row {
+               display: flex;
+               gap: 10px;
+               flex-wrap: wrap;
+           }
+
+           .sub-price-row input {
+               flex: 1;
+               min-width: 140px;
+               padding: 12px 14px;
+               border: 1px solid #dbe3df;
+               border-radius: 12px;
+               font-family: inherit;
+               font-size: 0.95rem;
+               outline: none;
+           }
+
+           .sub-price-row input:focus {
+               border-color: var(--gold-harvest);
+               box-shadow: 0 0 0 3px rgba(212, 163, 115, 0.18);
+           }
+
+           .sub-price-row .btn-save {
+               padding: 12px 22px;
+               border-radius: 12px;
+               white-space: nowrap;
+           }
+
+           .sub-summary-list {
+               display: grid;
+               gap: 10px;
+               margin-top: 8px;
+           }
+
+           .sub-summary-row {
+               display: flex;
+               justify-content: space-between;
+               align-items: center;
+               gap: 12px;
+               padding: 11px 14px;
+               border-radius: 12px;
+               background: #f8faf9;
+               font-size: 0.88rem;
+           }
+
+           .sub-summary-row span { color: #74827c; }
+           .sub-summary-row strong { color: var(--primary-deep); }
+
+           .sub-table-head {
+               display: flex;
+               flex-wrap: wrap;
+               justify-content: space-between;
+               align-items: center;
+               gap: 10px;
+               margin-bottom: 14px;
+           }
+
+           .sub-table-head h3 {
+               display: flex;
+               align-items: center;
+               gap: 10px;
+               font-size: 1.05rem;
+               color: var(--primary-deep);
+           }
+
+           .sub-edit-row {
+               display: flex;
+               justify-content: flex-end;
+               align-items: center;
+               gap: 8px;
+           }
+
+           .sub-edit-row input {
+               width: 76px;
+               padding: 8px 10px;
+               border: 1px solid #dbe3df;
+               border-radius: 10px;
+               font-family: inherit;
+               font-size: 0.86rem;
+               text-align: center;
+               outline: none;
+           }
+
+           .sub-edit-row input:focus {
+               border-color: var(--gold-harvest);
+               box-shadow: 0 0 0 3px rgba(212, 163, 115, 0.18);
+           }
+
+           .sub-update-btn {
+               border: none;
+               cursor: pointer;
+               padding: 8px 14px;
+               border-radius: 30px;
+               background: var(--primary-deep);
+               color: #fff;
+               font-family: inherit;
+               font-size: 0.76rem;
+               font-weight: 600;
+               white-space: nowrap;
+               transition: background 0.2s ease;
+           }
+
+           .sub-update-btn:hover { background: var(--gold-harvest); }
+           .sub-update-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+           .sub-empty-row td { text-align: center; color: #888; padding: 30px 15px; }
+
+           @media (max-width: 600px) {
+               .sub-manage-grid { grid-template-columns: 1fr; }
+               .sub-current strong { font-size: 1.45rem; }
+           }
        </style>
    </head>
 
@@ -984,6 +1153,10 @@
                            <?php endif; ?>
                        </div>
                        <div class="nav-mm-text">(လယ်သမား စီမံခန့်ခွဲမှု)</div>
+                   </a>
+                   <a onclick="showView('subscription-view'); if(window.innerWidth<=900) toggleSidebar();" id="nav-subscription-view" class="nav-item">
+                       <div class="nav-main-text"><i class="fas fa-tags"></i> Subscriptions</div>
+                       <div class="nav-mm-text">(လစဉ်ကြေး စီမံခန့်ခွဲမှု)</div>
                    </a>
                     <a onclick="showView('transaction-view'); markPaymentsSeen(); if(window.innerWidth<=900) toggleSidebar();" id="nav-transaction-view" class="nav-item">
                        <div class="nav-main-text"><i class="fas fa-credit-card"></i> Transactions <?php if ($newTransactionsCount > 0): ?><span id="paymentBadge" class="nav-badge"><?= $newTransactionsCount ?></span><?php endif; ?></div>
@@ -1401,7 +1574,115 @@ if (!empty($_SESSION['is_super_admin']) && $_SESSION['is_super_admin'] == 1):
            </div>
        <?php endif; ?>
        </section>
-       </main>
+
+        <!-- SUBSCRIPTION MANAGEMENT -->
+        <section id="view-subscription-view" class="view-section">
+            <div class="sticky-title">
+                <div>
+                    <h2>Subscription Management</h2>
+                    <p style="color:#999;">Set the farmer monthly subscription price and manage each farmer's subscription period.</p>
+                </div>
+            </div>
+
+            <?php
+            $activeFarmers = array_filter($farmers, fn($f) => ($f['is_approve'] ?? 0) == 1);
+            $pendingFarmers = array_filter($farmers, fn($f) => ($f['is_approve'] ?? 0) != 1);
+            $totalSubscribedMonths = 0;
+            foreach ($farmers as $f) {
+                $totalSubscribedMonths += max(1, (int)($f['subscription_months'] ?? 1));
+            }
+            ?>
+            <div class="sub-manage-grid">
+                <div class="card-container">
+                    <h3 class="sub-card-title"><i class="fas fa-tags" style="color:var(--gold-harvest);"></i> Monthly Subscription Fee</h3>
+                    <p class="sub-help">This price is shown on the farmer registration page as <strong>လစဉ်ကြေး | Per Month Price</strong> and is used to calculate new subscription totals.</p>
+                    <div class="sub-current">
+                        <span>လစဉ်ကြေး | Per Month Price</span>
+                        <strong id="currentMonthlyPrice"><?= number_format($monthlyPrice) ?> MMK</strong>
+                    </div>
+                    <form id="subscriptionPriceForm">
+                        <label for="monthlyPriceInput">New Monthly Price (MMK)</label>
+                        <div class="sub-price-row">
+                            <input type="number" id="monthlyPriceInput" name="monthly_price" min="1" max="100000000" step="1" value="<?= (int)$monthlyPrice ?>" required>
+                            <button type="submit" class="btn-save" id="saveMonthlyPriceBtn"><i class="fas fa-save"></i> Save Price</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card-container">
+                    <h3 class="sub-card-title"><i class="fas fa-chart-simple" style="color:var(--gold-harvest);"></i> Subscription Overview</h3>
+                    <p class="sub-help">A quick summary of farmer subscriptions on the platform.</p>
+                    <div class="sub-summary-list">
+                        <div class="sub-summary-row"><span>Active / Approved Farmers</span><strong><?= count($activeFarmers) ?></strong></div>
+                        <div class="sub-summary-row"><span>Pending Approval</span><strong><?= count($pendingFarmers) ?></strong></div>
+                        <div class="sub-summary-row"><span>Total Subscription Months</span><strong><?= $totalSubscribedMonths ?></strong></div>
+                        <div class="sub-summary-row"><span>Current Monthly Fee</span><strong id="summaryMonthlyPrice"><?= number_format($monthlyPrice) ?> MMK</strong></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-container">
+                <div class="sub-table-head">
+                    <h3><i class="fas fa-users" style="color:var(--gold-harvest);"></i> Farmer Subscriptions</h3>
+                    <span style="color:#7a8681; font-size:0.82rem;">Change the number of months and click Update to recalculate the total.</span>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Farmer</th>
+                            <th>Contact</th>
+                            <th>Status</th>
+                            <th>Period</th>
+                            <th>Subscription Total</th>
+                            <th>Monthly Rate</th>
+                            <th style="text-align:right;">Update Period</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php if (empty($farmers)): ?>
+                            <tr class="sub-empty-row"><td colspan="7">No farmers registered yet.</td></tr>
+                        <?php else: ?>
+                            <?php foreach ($farmers as $f):
+                                $fMonths = max(1, (int)($f['subscription_months'] ?? 1));
+                                $fTotal = (int)($f['subscription_price'] ?? 0);
+                                if ($fTotal <= 0) {
+                                    $fTotal = $fMonths * $monthlyPrice;
+                                }
+                                $fMonthly = (int)round($fTotal / $fMonths);
+                            ?>
+                                <tr data-subscription-row="<?= (int)$f['id'] ?>">
+                                    <td>
+                                        <strong><?= htmlspecialchars($f['name'] ?? '') ?></strong><br>
+                                        <small style="color:#8b9792;">Joined <?= date('M j, Y', strtotime($f['created_at'] ?? 'now')) ?></small>
+                                    </td>
+                                    <td>
+                                        <div style="font-size:0.82rem;"><?= htmlspecialchars($f['email'] ?? '') ?></div>
+                                        <small style="color:#8b9792;"><?= htmlspecialchars($f['phone'] ?? '') ?></small>
+                                    </td>
+                                    <td>
+                                        <?php if (($f['is_approve'] ?? 0) == 1): ?>
+                                            <span class="status approved"><i class="fas fa-check-circle"></i> Approved</span>
+                                        <?php else: ?>
+                                            <span class="status pending"><i class="fas fa-clock"></i> Pending</span>
+                                        <?php endif; ?>
+                                    </td>
+                                    <td><span class="sub-badge sub-months-badge"><?= $fMonths ?> mo</span></td>
+                                    <td class="sub-total"><strong><?= number_format($fTotal) ?></strong> MMK</td>
+                                    <td class="sub-monthly"><?= number_format($fMonthly) ?> MMK</td>
+                                    <td>
+                                        <div class="sub-edit-row">
+                                            <input type="number" class="sub-months-input" min="1" max="120" step="1" value="<?= $fMonths ?>" aria-label="Subscription months for <?= htmlspecialchars($f['name'] ?? '', ENT_QUOTES) ?>">
+                                            <button type="button" class="sub-update-btn" onclick="updateFarmerSubscription(this, <?= (int)$f['id'] ?>)"><i class="fas fa-save"></i> Update</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        </main>
        </div>
 
        <!-- CREATE ADMIN MODAL - Simplified (Full Control Only) -->
@@ -1965,6 +2246,82 @@ if (!empty($_SESSION['is_super_admin']) && $_SESSION['is_super_admin'] == 1):
 
                    }
 
+               });
+           }
+
+           // ========== SUBSCRIPTION MANAGEMENT ==========
+           (function() {
+               const priceForm = document.getElementById('subscriptionPriceForm');
+               if (priceForm) {
+                   priceForm.addEventListener('submit', function(e) {
+                       e.preventDefault();
+                       const btn = document.getElementById('saveMonthlyPriceBtn');
+                       const input = document.getElementById('monthlyPriceInput');
+                       const raw = parseInt(input.value, 10);
+                       if (!Number.isFinite(raw) || raw < 1) {
+                           Swal.fire('Invalid Price', 'Enter a monthly price greater than zero.', 'warning');
+                           return;
+                       }
+                       btn.disabled = true;
+                       fetch('<?= BASE_URL ?>/index.php?url=admin/saveSubscriptionSettings', {
+                           method: 'POST',
+                           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                           body: 'monthly_price=' + encodeURIComponent(raw)
+                       })
+                       .then(res => res.json())
+                       .then(data => {
+                           btn.disabled = false;
+                           if (!data.success) {
+                               Swal.fire('Error!', data.message || 'Unable to save the price.', 'error');
+                               return;
+                           }
+                           const text = data.formatted + ' MMK';
+                           document.getElementById('currentMonthlyPrice').textContent = text;
+                           document.getElementById('summaryMonthlyPrice').textContent = text;
+                           Swal.fire('Saved!', 'Monthly subscription price is now ' + text + '.', 'success');
+                       })
+                       .catch(() => {
+                           btn.disabled = false;
+                           Swal.fire('Error!', 'Request failed.', 'error');
+                       });
+                   });
+               }
+           })();
+
+           function updateFarmerSubscription(button, farmerId) {
+               const row = button.closest('tr');
+               const input = row ? row.querySelector('.sub-months-input') : null;
+               const months = input ? parseInt(input.value, 10) : NaN;
+               if (!Number.isFinite(months) || months < 1 || months > 120) {
+                   Swal.fire('Invalid Period', 'Enter between 1 and 120 months.', 'warning');
+                   return;
+               }
+               button.disabled = true;
+               fetch('<?= BASE_URL ?>/index.php?url=admin/updateFarmerSubscription', {
+                   method: 'POST',
+                   headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                   body: 'id=' + encodeURIComponent(farmerId) + '&months=' + encodeURIComponent(months)
+               })
+               .then(res => res.json())
+               .then(data => {
+                   button.disabled = false;
+                   if (!data.success) {
+                       Swal.fire('Error!', data.message || 'Unable to update subscription.', 'error');
+                       return;
+                   }
+                   if (row) {
+                       const badge = row.querySelector('.sub-months-badge');
+                       if (badge) badge.textContent = data.months + ' mo';
+                       const total = row.querySelector('.sub-total');
+                       if (total) total.innerHTML = '<strong>' + data.formatted_total + '</strong> MMK';
+                       const monthly = row.querySelector('.sub-monthly');
+                       if (monthly) monthly.textContent = data.formatted_monthly + ' MMK';
+                   }
+                   Swal.fire('Updated!', 'Subscription updated to ' + data.months + ' month(s) — ' + data.formatted_total + ' MMK.', 'success');
+               })
+               .catch(() => {
+                   button.disabled = false;
+                   Swal.fire('Error!', 'Request failed.', 'error');
                });
            }
 

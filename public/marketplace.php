@@ -1415,11 +1415,13 @@ $allItemsHref = $base_url . '/marketplace' . ($baseParams ? '?' . http_build_que
         <?php if ($view === 'marketplace'): ?>
         <div id="header-wrapper">
             <section class="hero">
-                <div class="container hero-inner">
-                    <span class="hero-eyebrow">Direct from source</span>
-                    <h1>Fresh <em>Produce</em>.<br>Verified Farmers.</h1>
-                    <p>Myanmar's most trusted marketplace for natural and organic harvests.</p>
-                    <a href="#products" class="hero-cta">Browse products <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+                <div class="container">
+                    <div class="hero-inner">
+                        <span class="hero-eyebrow">Direct from source</span>
+                        <h1>Fresh <em>Produce</em>.<br>Verified Farmers.</h1>
+                        <p>Myanmar's most trusted marketplace for natural and organic harvests.</p>
+                        <a href="#products" class="hero-cta">Browse products <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+                    </div>
                 </div>
             </section>
 

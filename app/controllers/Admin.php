@@ -88,6 +88,7 @@ class Admin
         $adminImage = !empty($admin['profile_image'])
             ? base_url($admin['profile_image'])
             : base_url('uploads/profiles/placeholder.png');
+        $monthlyPrice = subscription_monthly_price();
 
         require_once __DIR__ . '/../views/admin/dashboard.php';
     }
@@ -332,6 +333,101 @@ class Admin
         } catch (Exception $e) {
             error_log('approveFarmer failed: ' . $e->getMessage());
             echo json_encode(['success' => false, 'error' => 'Unable to approve farmer']);
+        }
+        exit;
+    }
+
+    /** Create the settings table on demand so the feature works on existing installs. */
+    private function ensureSettingsTable(): void
+    {
+        $this->pdo->exec("
+            CREATE TABLE IF NOT EXISTS `settings` (
+                `setting_key` varchar(100) NOT NULL,
+                `setting_value` varchar(255) NOT NULL,
+                `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+                PRIMARY KEY (`setting_key`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+        ");
+    }
+
+    /** Save the farmer subscription monthly price (MMK). */
+    public function saveSubscriptionSettings()
+    {
+        $this->requireAdminJson();
+        $this->requirePostJson();
+
+        $raw = str_replace(',', '', trim((string)($_POST['monthly_price'] ?? '')));
+        if ($raw === '' || !ctype_digit($raw) || (int)$raw < 1 || (int)$raw > 100000000) {
+            echo json_encode(['success' => false, 'message' => 'Enter a valid monthly price greater than zero.']);
+            exit;
+        }
+        $price = (int)$raw;
+
+        try {
+            $this->ensureSettingsTable();
+            $stmt = $this->pdo->prepare("
+                INSERT INTO settings (setting_key, setting_value)
+                VALUES ('farmer_monthly_price', ?)
+                ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)
+            ");
+            $stmt->execute([(string)$price]);
+            echo json_encode([
+                'success' => true,
+                'monthly_price' => $price,
+                'formatted' => number_format($price),
+            ]);
+        } catch (Throwable $e) {
+            error_log('saveSubscriptionSettings failed: ' . $e->getMessage());
+            echo json_encode(['success' => false, 'message' => 'Unable to save the subscription price.']);
+        }
+        exit;
+    }
+
+    /** Update a farmer's subscription period (months) and recalculate the total. */
+    public function updateFarmerSubscription()
+    {
+        $this->requireAdminJson();
+        $this->requirePostJson();
+
+        $id = (int)($_POST['id'] ?? 0);
+        $months = (int)($_POST['months'] ?? 0);
+        if ($id <= 0) {
+            echo json_encode(['success' => false, 'message' => 'Farmer not found.']);
+            exit;
+        }
+        if ($months < 1 || $months > 120) {
+            echo json_encode(['success' => false, 'message' => 'Months must be between 1 and 120.']);
+            exit;
+        }
+
+        try {
+            $monthlyPrice = subscription_monthly_price();
+            $total = $months * $monthlyPrice;
+
+            $check = $this->pdo->prepare("SELECT id FROM users WHERE id = ? AND role = 'farmer' AND is_active = 1");
+            $check->execute([$id]);
+            if (!$check->fetchColumn()) {
+                echo json_encode(['success' => false, 'message' => 'Farmer not found.']);
+                exit;
+            }
+
+            $stmt = $this->pdo->prepare("
+                UPDATE users
+                SET subscription_months = ?, subscription_price = ?
+                WHERE id = ? AND role = 'farmer' AND is_active = 1
+            ");
+            $stmt->execute([$months, $total, $id]);
+
+            echo json_encode([
+                'success' => true,
+                'months' => $months,
+                'subscription_price' => $total,
+                'formatted_total' => number_format($total),
+                'formatted_monthly' => number_format($monthlyPrice),
+            ]);
+        } catch (Throwable $e) {
+            error_log('updateFarmerSubscription failed: ' . $e->getMessage());
+            echo json_encode(['success' => false, 'message' => 'Unable to update the farmer subscription.']);
         }
         exit;
     }

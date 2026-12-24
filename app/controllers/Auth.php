@@ -25,7 +25,7 @@ class Auth
         $email = trim($_POST['email'] ?? '');
         $password = $_POST['password'] ?? '';
 
-        $stmt = $this->pdo->prepare("SELECT * FROM users WHERE email = ?");
+        $stmt = $this->pdo->prepare("SELECT * FROM users WHERE LOWER(email) = LOWER(?) LIMIT 1");
         $stmt->execute([$email]);
         $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
@@ -67,6 +67,7 @@ class Auth
     public function register()
     {
         $errors = [];
+        $monthlyPrice = subscription_monthly_price();
 
         // When the visitor comes back from the payment page, re-fill only the
         // safe form fields. Never copy secrets (e.g. the password hash) into $_POST.
@@ -153,7 +154,7 @@ class Auth
             /* ---------- UNIQUE CHECK ---------- */
             if (empty($errors)) {
                 // Check email uniqueness
-                $stmt = $this->pdo->prepare("SELECT id FROM users WHERE email = ?");
+                $stmt = $this->pdo->prepare("SELECT id FROM users WHERE LOWER(email) = LOWER(?)");
                 $stmt->execute([$email]);
                 if ($stmt->fetch()) {
                     $errors['email'] = "Email already registered.";
@@ -187,6 +188,8 @@ class Auth
                     'phone' => $phone,
                     'address' => $address,
                     'months' => $months,
+                    'monthly_price' => $monthlyPrice,
+                    'subscription_price' => $monthlyPrice * max(1, $months),
                     'password_hash' => password_hash($passwordRaw, PASSWORD_DEFAULT),
                     'profile' => $profilePath
                 ];

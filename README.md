@@ -24,6 +24,7 @@ Farmers subscribe (monthly fee, paid via KBZ Pay / Wave Money with a payment sli
 - **Customer dashboard** — cart (with tiered shipping calculation), checkout, order history and details, profile editing, product reviews.
 - **Farmer dashboard** — product CRUD, order list and status updates (`pending`, `confirmed`, `shipped`, `delivered`, `cancelled`), sales/inventory dashboard, Excel (`.xlsx`) and PDF reports, profile and password management.
 - **Admin dashboard** — statistics and user growth, farmer approval, payment slip review, customer/farmer deactivation, contact messages, admin management (create/delete/promote admins, super-admin only).
+- **Subscription management** — admins can change the farmer monthly subscription price (`လစဉ်ကြေး | Per Month Price`, stored in the `settings` table under `farmer_monthly_price`) and update each farmer's subscription period; the configured price drives the registration total and payment page.
 - **Farmer registration flow** — account details → subscription payment page (upload payment slip) → admin approval → login.
 
 ## Tech Stack
@@ -163,4 +164,4 @@ server {
 
 ## License
 
-Provided as-is for the project owner. Third-party libraries keep their own licenses (PhpSpreadsheet: MIT; FPDF: free for non-commercial/permissive use, see `core/fpdf186/`).
+AgriLink is the proprietary platform of its project owner. All application code, branding, and marketplace content belong to the project owner. Bundled third-party components (PhpSpreadsheet — MIT; FPDF — see `core/fpdf186/`) remain under their respective licenses.

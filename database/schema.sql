@@ -216,6 +216,19 @@ CREATE TABLE `contact_us` (
   CONSTRAINT `contact_us_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+-- ---------------------------------------------------------------------
+-- settings
+-- ---------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS `settings` (
+  `setting_key` varchar(100) NOT NULL,
+  `setting_value` varchar(255) NOT NULL,
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`setting_key`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+INSERT IGNORE INTO `settings` (`setting_key`, `setting_value`) VALUES
+('farmer_monthly_price', '15000');
+
 SET FOREIGN_KEY_CHECKS = 1;
 
 -- =====================================================================

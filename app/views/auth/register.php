@@ -2,6 +2,7 @@
 // Handle error display
 require_once __DIR__ . '/../../../core/helpers.php';
 $errors = $errors ?? [];
+$monthlyPrice = isset($monthlyPrice) ? (int)$monthlyPrice : subscription_monthly_price();
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -322,7 +323,7 @@ $errors = $errors ?? [];
                 <!-- Per Month Price Display -->
                 <div class="per-month-price">
                     <span class="myanmar-text">လစဉ်ကြေး</span> | Per Month Price: 
-                    <strong>15,000 MMK</strong>
+                    <strong><?= number_format($monthlyPrice) ?> MMK</strong>
                 </div>
 
                 <input type="number" 
@@ -337,7 +338,7 @@ $errors = $errors ?? [];
 
                 <div class="price-box" id="priceBox" style="display: block;">
                     <span class="myanmar-text">စုစုပေါင်းကြေး</span> | Subscription Total: 
-                    <span id="totalPrice"><?= number_format(($_POST['months'] ?? 1) * 15000) ?></span> MMK
+                    <span id="totalPrice"><?= number_format(max(1, (int)($_POST['months'] ?? 1)) * $monthlyPrice) ?></span> MMK
                 </div>
             </div>
 
@@ -363,7 +364,7 @@ $errors = $errors ?? [];
         const priceBox = document.getElementById('priceBox');
         const monthsInput = document.getElementById('months');
         const totalPrice = document.getElementById('totalPrice');
-        const PRICE_PER_MONTH = 15000;
+        const PRICE_PER_MONTH = <?= (int)$monthlyPrice ?>;
 
         function updatePrice() {
             const months = parseInt(monthsInput.value) || 1;

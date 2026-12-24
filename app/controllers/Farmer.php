@@ -51,8 +51,9 @@ class Farmer
         $farmer = $_SESSION['temp_user'];
 
         // Make sure these variables are defined
-        $subscriptionMonths = $farmer['months'] ?? 1;
-        $subscriptionPrice = $subscriptionMonths * 15000;
+        $subscriptionMonths = max(1, (int)($farmer['months'] ?? 1));
+        $monthlyPrice = (int)($farmer['monthly_price'] ?? subscription_monthly_price());
+        $subscriptionPrice = (int)($farmer['subscription_price'] ?? ($subscriptionMonths * $monthlyPrice));
         $totalAmount = $subscriptionPrice; // For consistency
 
         require_once __DIR__ . '/../views/farmer/payment.php';
@@ -100,7 +101,8 @@ class Farmer
         $filePath = rtrim($uploadDir, '/\\') . DIRECTORY_SEPARATOR . $fileName;
 
         $subscriptionMonths = max(1, (int)($tempUser['months'] ?? 1));
-        $subscriptionPrice = $subscriptionMonths * 15000;
+        $monthlyPrice = (int)($tempUser['monthly_price'] ?? subscription_monthly_price());
+        $subscriptionPrice = (int)($tempUser['subscription_price'] ?? ($subscriptionMonths * $monthlyPrice));
         $passwordHash = $tempUser['password_hash'] ?? ($tempUser['password'] ?? '');
 
         /* ================== INSERT Farmer AND PAYMENT ================== */

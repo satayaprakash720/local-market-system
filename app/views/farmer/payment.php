@@ -223,6 +223,7 @@ $total  = (int)$subscriptionPrice;
 
         <div class="summary">
             <div><span>Plan</span><span>Farmer Subscription</span></div>
+            <div><span>Monthly Rate</span><span><?= number_format((int)($monthlyPrice ?? subscription_monthly_price())) ?> MMK</span></div>
             <div><span>Duration</span><span><?= $months ?> Month(s)</span></div>
             <div><span>Total</span><span><?= number_format($total) ?> MMK</span></div>
         </div>

@@ -139,3 +139,36 @@ if (!function_exists('harden_session_cookie')) {
         ini_set('session.use_strict_mode', '1');
     }
 }
+
+if (!function_exists('get_setting')) {
+    /**
+     * Read a value from the app settings table, falling back to a default when
+     * the table or key does not exist yet.
+     */
+    function get_setting(string $key, string $default = ''): string
+    {
+        if (!class_exists('Database')) {
+            return $default;
+        }
+        try {
+            $pdo = Database::getInstance()->getConnection();
+            $stmt = $pdo->prepare("SELECT setting_value FROM settings WHERE setting_key = ? LIMIT 1");
+            $stmt->execute([$key]);
+            $value = $stmt->fetchColumn();
+            return ($value === false || $value === null || $value === '') ? $default : (string)$value;
+        } catch (Throwable $e) {
+            return $default;
+        }
+    }
+}
+
+if (!function_exists('subscription_monthly_price')) {
+    /**
+     * Current farmer subscription price per month (MMK).
+     */
+    function subscription_monthly_price(): int
+    {
+        $price = (int)get_setting('farmer_monthly_price', '15000');
+        return $price > 0 ? $price : 15000;
+    }
+}
