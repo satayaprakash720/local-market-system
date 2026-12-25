@@ -28,18 +28,31 @@
                 url('https://images.unsplash.com/photo-1464226184884-fa280b87c399?q=80&w=2070&auto=format&fit=crop');
             background-size: cover;
             min-height: 100vh;
+            min-height: 100dvh;
             display: flex;
             align-items: center;
             justify-content: center;
+            padding: 14px;
         }
 
         .login-box {
             background: var(--glass);
             backdrop-filter: blur(15px);
             padding: 40px;
-            width: 420px;
+            box-sizing: border-box;
+            width: min(500px, 100%);
             border-radius: 18px;
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        @media (max-width: 480px) {
+            .login-box {
+                padding: 30px 22px;
+            }
+
+            .brand {
+                font-size: 1.75rem;
+            }
         }
 
         .brand {

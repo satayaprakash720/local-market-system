@@ -39,9 +39,10 @@ $total  = (int)$subscriptionPrice;
         .container {
             background: #fff;
             max-width: 600px;
-            width: 90%;
+            width: calc(100% - 24px);
             padding: 30px;
             border-radius: 20px;
+            box-sizing: border-box;
             box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
         }
 
@@ -196,6 +197,21 @@ $total  = (int)$subscriptionPrice;
 
         .btn:hover {
             opacity: 0.9;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 22px 16px;
+                border-radius: 16px;
+            }
+
+            .logo {
+                font-size: 24px;
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
         }
     </style>
 </head>

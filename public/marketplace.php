@@ -312,7 +312,7 @@ $allItemsHref = $base_url . '/marketplace' . ($baseParams ? '?' . http_build_que
             --line: #E7EDE8;
             --bg: #FBFCFA;
             --nav-h: 62px;
-            --container: 1240px;
+            --container: 1320px;
             --radius: 18px;
             --shadow-sm: 0 1px 2px rgba(11, 41, 32, .04), 0 8px 24px rgba(11, 41, 32, .05);
             --shadow-lg: 0 18px 40px rgba(11, 41, 32, .12);
@@ -546,7 +546,7 @@ $allItemsHref = $base_url . '/marketplace' . ($baseParams ? '?' . http_build_que
         .hero {
             position: relative;
             color: #fff;
-            padding: clamp(44px, 7vw, 82px) 0;
+            padding: clamp(38px, 6.5vh, 74px) 0;
             background:
                 linear-gradient(100deg, rgba(8, 31, 24, .95) 0%, rgba(11, 41, 32, .84) 42%, rgba(11, 41, 32, .32) 100%),
                 url('<?= $base_url ?>/image/hero4.jpg') center 58% / cover no-repeat;
@@ -713,6 +713,23 @@ $allItemsHref = $base_url . '/marketplace' . ($baseParams ? '?' . http_build_que
         }
         .filter-scroll::-webkit-scrollbar { display: none; }
 
+        /* From small tablets up, show every category instead of clipping the row. */
+        @media (min-width: 641px) {
+            .filter-scroll {
+                flex-wrap: wrap;
+                overflow-x: visible;
+                padding-bottom: 0;
+            }
+        }
+
+        /* Keep all category pills on one line on 17" / 1024-1100px desktops. */
+        @media (min-width: 861px) and (max-width: 1150px) {
+            .cat-btn {
+                padding: 0 13px;
+                font-size: .8rem;
+            }
+        }
+
         .cat-btn {
             flex: none;
             display: inline-flex;
@@ -754,7 +771,7 @@ $allItemsHref = $base_url . '/marketplace' . ($baseParams ? '?' . http_build_que
         /* ---------- Product grid & cards ---------- */
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
             gap: 18px;
         }
 
@@ -1355,6 +1372,14 @@ $allItemsHref = $base_url . '/marketplace' . ($baseParams ? '?' . http_build_que
             .footer-top { flex-direction: column; text-align: center; }
             .footer-nav { gap: 16px; }
             .footer-bottom { flex-direction: column; text-align: center; gap: 3px; }
+        }
+
+        /* Short viewports: phones in landscape and 17" monitors with small browser windows. */
+        @media (max-height: 600px) {
+            .hero { padding: 26px 0 30px; }
+            .hero h1 { font-size: clamp(1.85rem, 4.2vw, 2.75rem); }
+            .hero p { margin-bottom: 16px; }
+            .hero-eyebrow { margin-bottom: 8px; }
         }
 
         @media (prefers-reduced-motion: reduce) {
