@@ -722,14 +722,6 @@ $allItemsHref = $base_url . '/marketplace' . ($baseParams ? '?' . http_build_que
             }
         }
 
-        /* Keep all category pills on one line on 17" / 1024-1100px desktops. */
-        @media (min-width: 861px) and (max-width: 1150px) {
-            .cat-btn {
-                padding: 0 13px;
-                font-size: .8rem;
-            }
-        }
-
         .cat-btn {
             flex: none;
             display: inline-flex;
@@ -748,6 +740,12 @@ $allItemsHref = $base_url . '/marketplace' . ($baseParams ? '?' . http_build_que
         }
         .cat-btn:hover { border-color: var(--green); color: var(--green); }
         .cat-btn.active { background: var(--green); border-color: var(--green); color: #fff; font-weight: 600; }
+
+        /* Keep all category pills on one line on 17" / 1024-1120px desktops. */
+        @media (min-width: 861px) and (max-width: 1120px) {
+            .filter-scroll { gap: 6px; }
+            .cat-btn { padding: 0 11px; font-size: .8rem; }
+        }
 
         /* ---------- Results heading ---------- */
         #products { scroll-margin-top: calc(var(--nav-h) + 14px); }
