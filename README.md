@@ -165,3 +165,12 @@ server {
 ## License
 
 AgriLink is the proprietary platform of its project owner. All application code, branding, and marketplace content belong to the project owner. Bundled third-party components (PhpSpreadsheet — MIT; FPDF — see `core/fpdf186/`) remain under their respective licenses.
+
+---
+
+## Author
+
+**Satya Prakash**
+
+- GitHub: [@satayaprakash720](https://github.com/satayaprakash720)
+- Telegram: [@Harry_6600](https://t.me/Harry_6600)
